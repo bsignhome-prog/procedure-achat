@@ -51,7 +51,7 @@ button,input,select{font:inherit;font-size:16px}
 <header class="band top"><div class="wrap">
 <div class="row">
 <div><h1>Suivi de la procédure achat</h1><p>Consultations de la page, questions du personnel et résultats du quiz.</p></div>
-<div class="who" id="who" hidden><span id="whoMail"></span><button class="btn" id="refresh">Actualiser</button><button class="btn" id="logout">Se déconnecter</button></div>
+<div class="who" id="who" hidden><span id="whoMail">Mode formation : accès ouvert</span><button class="btn" id="refresh">Actualiser</button><button class="btn" id="logout" hidden>Se déconnecter</button></div>
 </div>
 <div class="kpis" id="kpis" hidden></div>
 </div></header>
@@ -166,7 +166,7 @@ $('authBtn').disabled=false};
 const out=async()=>{await sb.auth.signOut();show('authBox')};
 $('logout').onclick=out;$('logout2').onclick=out;$('refresh').onclick=()=>load();
 
-sb.auth.onAuthStateChange((ev,session)=>{if(ev==='SIGNED_IN'||ev==='INITIAL_SESSION'){session?gate(session):show('authBox')}if(ev==='SIGNED_OUT')show('authBox')});
+
 let gated='';
 async function gate(session){const mail=session.user.email;if(gated===mail)return;gated=mail;
 const {data:ok,error}=await sb.rpc('is_admin');
@@ -221,7 +221,8 @@ const txt='﻿'+[head,...rows].map(r=>r.map(c).join(';')).join('\r\n');const a=d
 $('qCsv').onclick=()=>csv('questions',['Reçue le','Nom','E-mail','Marché','Question','Statut'],Qs.map(x=>[dt(x.created_at),x.nom,x.email,x.ref_marche,x.message,x.statut]));
 $('zCsv').onclick=()=>csv('resultats-quiz',['Date','Nom','Service','Score','Total'],Zs.map(r=>[dt(r.created_at),r.nom,r.service,r.score,r.total]));
 
-sb.auth.getSession().then(({data})=>{if(!data.session)show('authBox')});
+/* MODE FORMATION : accès sans connexion (lecture publique ouverte dans Supabase) */
+load();
 }
 </script>
 </body>
