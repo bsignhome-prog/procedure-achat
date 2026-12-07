@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Procédure achat SPGE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  work : guide interne, clair, rassurant, concret
+   IDEA   un réseau de canalisations : le marché circule de station en station, de l'élaboration à l'exécution
+   PICTURE la conduite à 14 stations, cliquable, qui pilote la fiche détaillée
+   COLOUR bleu nuit #0e2a47 (couverture du document), bleu pétrole #18668f, eau #1ba3d6, alerte corail #d9483b
+   TYPE   Archivo large 800 pour les titres + Inter pour le texte
+   LAYOUT bandeau bleu nuit avec titre, chiffres clés et conduite pleine largeur ; puis sections en bandes ; vertical sur téléphone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1522);--ink:light-dark(#0e1f33,#e4edf6);--mute:light-dark(#4a5d72,#9fb2c6);--soft:light-dark(#eef4f9,#11233a);--line:light-dark(#d3dfea,#22384f);--navy:#0e2a47;--pet:light-dark(#18668f,#4fa6d4);--aqua:#1ba3d6;--warn:light-dark(#c23a2e,#ff7b6e);--p1:#2b6cb0;--p2:#1ba3d6;--p3:#6cc3e0;--card:light-dark(#fff,#0f1f33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-stretch:112%;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:800}h3{font-size:20px;font-weight:700}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mute);max-width:68ch;margin:10px 0 0}
+button,input,select{font:inherit;font-size:16px}
+:focus-visible{outline:3px solid var(--aqua);outline-offset:2px}
+.chip{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--line);font-size:13px;margin:0 6px 6px 0;white-space:nowrap}
+.btn{min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-weight:600}.btn:hover{border-color:var(--pet)}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;gap:4px;overflow-x:auto;padding:6px max(5vw,16px)}
+nav.top a{flex:none;color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:6px;font-size:14px;font-weight:600}
+nav.top a:hover{background:var(--soft)}
+@media(max-width:899px){nav.top{position:static}}
+</style>
+<nav class="top" aria-label="Sections"><div class="wrap">
+<a href="#parcours">Le parcours</a><a href="#concerne">Suis-je concerné ?</a><a href="#roles">Qui fait quoi</a><a href="#delais">Délais</a><a href="#mails">Mails</a><a href="#cas">Cas particuliers</a><a href="#quiz">Quiz</a><a href="#lexique">Lexique et outils</a>
+</div></nav>
+
+<style>
+.hero{background:var(--navy);color:#fff;position:relative}
+.hero::before{content:"";position:absolute;left:max(2vw,6px);top:0;bottom:0;width:14px;background:#081b30}
+.top-row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.tag{display:inline-flex;align-items:center;background:#18668f;color:#fff;font-size:14px;padding:6px 26px 6px 14px;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%);margin-bottom:16px;letter-spacing:.04em}
+.hero h1{font-size:clamp(40px,6vw,64px);font-weight:800}
+.hero p{color:#c9d8e8;max-width:56ch;margin:14px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#2a4868;border:1px solid #2a4868;border-radius:10px;overflow:hidden}
+.kpi{background:#11304f;padding:14px 16px}
+.kpi b{display:block;font:800 clamp(26px,3vw,34px)/1 Archivo,sans-serif;font-stretch:112%;white-space:nowrap}
+.kpi span{font-size:14px;color:#c9d8e8}
+@media(max-width:760px){.top-row{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band hero"><div class="wrap">
+<div class="top-row">
+<div>
+<div class="tag">2026 · version 2.0</div>
+<h1>Procédure achat, mode d'emploi</h1>
+<p>Vous devez acheter une fourniture ou un service de plus de 3.000 € HTVA ? Suivez la conduite : chaque station vous dit ce que vous faites, ce que fait le service achat, avec quels outils et à quoi faire attention.</p>
+</div>
+<div class="kpis" aria-label="Chiffres clés">
+<div class="kpi"><b>3.000 €</b><span>HTVA : seuil d'application de la procédure</span></div>
+<div class="kpi"><b>30.000 €</b><span>HTVA : au-delà, kick-off obligatoire</span></div>
+<div class="kpi"><b>10 jours</b><span>ouvrables : délai standard du service achat</span></div>
+<div class="kpi"><b>50 %</b><span>plafond du cumul des avenants</span></div>
+</div>
+</div>
+</div></header>
+
+<style>
+.pipe-band{background:var(--navy);color:#fff;padding-top:0}
+.pipe{display:grid;grid-template-columns:7fr 3fr 4fr;gap:10px}
+.phase{position:relative}
+.phase h3{font-size:15px;font-weight:700;font-stretch:100%;letter-spacing:0;display:flex;gap:8px;align-items:center;margin-bottom:12px;color:#fff}
+.phase h3 i{width:12px;height:12px;border-radius:50%;background:var(--c)}
+.tube{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.tube::before{content:"";position:absolute;left:0;right:0;top:19px;height:12px;border-radius:6px;background:linear-gradient(#fff3,transparent 60%),var(--c)}
+.st{position:relative;background:none;border:0;color:#d7e4f1;cursor:pointer;padding:0 4px 6px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font-size:13px;line-height:1.25;min-height:44px}
+.st b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#0b223b;border:3px solid var(--c);font:700 15px Inter,sans-serif;color:#fff;transition:transform .2s}
+.st:hover b{transform:scale(1.08)}
+.st[aria-selected=true] b{background:#fff;color:var(--navy);box-shadow:0 0 0 6px #ffffff30}
+.st[aria-selected=true]{color:#fff;font-weight:600}
+.drop{position:absolute;top:21px;width:8px;height:8px;border-radius:50%;background:#fff;animation:flow 9s linear infinite;opacity:.9}
+@keyframes flow{from{left:0}to{left:calc(100% - 8px)}}
+@media(max-width:760px){
+.pipe{grid-template-columns:minmax(0,1fr);gap:18px}
+.tube{grid-auto-flow:row;grid-auto-columns:auto}
+.tube::before{left:14px;right:auto;top:0;bottom:0;width:12px;height:auto}
+.st{flex-direction:row;text-align:left;padding:4px 0;font-size:15px}
+.st b{flex:none}
+.drop{display:none}}
+</style>
+<section class="band pipe-band" id="parcours" aria-label="Parcours d'un marché"><div class="wrap">
+<div class="pipe" id="pipe" role="tablist" aria-label="Étapes du marché"></div>
+</div></section>
+
+<style>
+.detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 32px;border-top:8px solid var(--c,var(--p1));padding-top:22px}
+.detail .hd{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+.detail .ph{font-size:14px;color:var(--mute);margin-bottom:6px}
+.detail h2{font-size:clamp(28px,3.4vw,38px)}
+.who{background:var(--soft);border-radius:10px;padding:16px 18px}
+.who h3{font-size:17px;margin-bottom:8px;display:flex;align-items:center;gap:10px}
+.who h3 svg{flex:none}
+.who ul{margin:0;padding-left:20px}.who li{margin:5px 0}
+.meta{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr);gap:18px}
+.meta h4{margin:0 0 8px;font-size:14px;color:var(--mute);font-weight:600}
+.warnbox{border-left:4px solid var(--warn);padding:10px 14px;background:color-mix(in srgb,var(--warn) 8%,var(--bg));border-radius:0 8px 8px 0}
+.warnbox h4{color:var(--warn)}
+.nav2{display:flex;gap:8px}
+@media(max-width:760px){.detail,.meta{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" aria-live="polite"><div class="wrap"><div class="detail" id="detail"></div></div></section>
+
+<style>
+.alt{background:var(--soft)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,48px);margin-top:24px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+label.f{display:block;font-weight:600;margin:0 0 6px}
+.inp{width:100%;min-height:48px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.amount{display:flex;align-items:center;gap:8px}.amount span{white-space:nowrap;color:var(--mute)}
+input[type=range]{width:100%;accent-color:var(--pet);height:44px}
+.ck{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+.ck input{width:22px;height:22px;accent-color:var(--pet)}
+.gauge{position:relative;height:56px;margin:8px 0 22px;border-radius:8px;overflow:hidden;display:flex}
+.gauge div{display:grid;place-items:center;font-size:13px;font-weight:600;color:#fff;text-align:center;padding:0 4px}
+.needle{position:absolute;top:-4px;bottom:-4px;width:4px;background:var(--ink);border-radius:2px;transition:left .3s}
+.verdict h3{font-size:24px;margin-bottom:10px}
+.verdict ul{padding-left:20px;margin:0}.verdict li{margin:6px 0}
+@media(max-width:760px){.split{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="concerne"><div class="wrap">
+<h2>Mon achat est-il concerné, et par quoi ?</h2>
+<p class="lead">Indiquez le montant estimé de votre besoin : la page vous dit quel parcours suivre.</p>
+<div class="split">
+<div class="panel">
+<label class="f" for="amt">Montant estimé du marché</label>
+<div class="amount"><input class="inp" id="amt" type="number" min="0" step="500" value="45000" inputmode="numeric"><span>€ HTVA</span></div>
+<input id="amtR" type="range" min="0" max="150000" step="500" value="45000" aria-label="Curseur du montant">
+<label class="ck"><input type="checkbox" id="horsProg"> Ce besoin n'est pas inscrit au programme d'achats</label>
+<label class="ck"><input type="checkbox" id="strat"> Le CA a classé ce marché comme stratégique</label>
+<label class="ck"><input type="checkbox" id="recur"> Il s'agit de relancer un marché récurrent</label>
+</div>
+<div class="panel verdict">
+<div class="gauge" aria-hidden="true">
+<div style="flex:3;background:#7d93a8">&lt; 3.000 €</div>
+<div style="flex:27;background:var(--p1)">3.000 à 30.000 €</div>
+<div style="flex:40;background:#0e2a47">&gt; 30.000 €</div>
+<span class="needle" id="needle"></span>
+</div>
+<div id="verdict"></div>
+</div>
+</div>
+</div></section>
+
+<style>
+.roles{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 12px}
+.rb{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-weight:600}
+.rb[aria-pressed=true]{background:var(--pet);border-color:var(--pet);color:#fff}
+.tally{display:flex;flex-wrap:wrap;gap:10px 22px;margin:0 0 14px;font-size:15px}
+.tally b{font:800 26px Archivo,sans-serif;margin-right:6px;color:var(--pet)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{font-size:13px;color:var(--mute);font-weight:600;position:sticky;top:0;background:var(--bg)}
+td.r{text-align:center;white-space:nowrap;font-weight:600;width:64px}
+td.r.on{background:color-mix(in srgb,var(--pet) 22%,transparent);color:var(--ink)}
+tr.ph td{background:var(--soft);font-weight:700;font-family:Archivo,sans-serif;font-stretch:112%;font-size:16px}
+tr.dim td{opacity:.35}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:10px;margin-top:18px;font-size:14px}
+.legend div{background:var(--soft);border-radius:8px;padding:10px 12px}
+.legend b{color:var(--pet)}
+.tablebox{max-height:640px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+@media(max-width:600px){table{font-size:13px}.tablebox{max-height:none}thead{display:none}tbody tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:8px 0;border-bottom:1px solid var(--line)}tbody td{border:0;padding:2px 6px}td.act,td.tools{grid-column:1/-1}td.r{width:auto}td.r::before{content:attr(data-l)" ";color:var(--mute);font-weight:400}tr.ph{display:block}}
+</style>
+<section class="band" id="roles"><div class="wrap">
+<h2>Qui fait quoi ? La matrice RACI, filtrée pour vous</h2>
+<p class="lead">Choisissez votre rôle : les 42 activités s'éclairent là où vous intervenez. <b>R</b> exécute, <b>A</b> décide et répond du résultat, <b>C</b> est consulté, <b>I</b> est informé.</p>
+<div class="roles" id="roleBtns" role="group" aria-label="Votre rôle"></div>
+<label class="ck"><input type="checkbox" id="onlyMine"> N'afficher que les activités où ce rôle intervient</label>
+<div class="tally" id="tally"></div>
+<div class="tablebox"><table><thead><tr><th>Activité</th><th>R</th><th>A</th><th>C</th><th>I</th><th>Outils</th></tr></thead><tbody id="raci"></tbody></table></div>
+<div class="legend">
+<div><b>SD</b> service demandeur (agent traitant)</div>
+<div><b>D</b> directeur de l'agent traitant</div>
+<div><b>SA</b> service achat</div>
+<div><b>OC</b> organe compétent, selon le manuel de délégations</div>
+<div><b>FD</b> fonctionnaire dirigeant désigné dans les documents du marché</div>
+</div>
+</div></section>
+
+<style>
+.tl{position:relative;margin:28px 0 8px;padding:0 6px}
+.tl .bar{height:10px;border-radius:5px;background:linear-gradient(90deg,var(--p3),var(--p1) 70%,var(--navy))}
+.tl .mk{position:absolute;top:-6px;width:22px;height:22px;border-radius:50%;border:4px solid var(--bg);background:var(--c);transform:translateX(-50%)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:26px}
+.stp{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:10px;padding:14px}
+.stp .d{font:800 22px/1.1 Archivo,sans-serif;font-stretch:112%;margin:4px 0 6px}
+.stp p{margin:0;font-size:14px;color:var(--mute)}
+.stp small{font-size:13px;font-weight:600}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.rules div{border-left:4px solid var(--pet);padding:4px 0 4px 14px}
+.rules h3{font-size:17px;margin-bottom:4px}.rules p{margin:0;font-size:15px}
+@media(max-width:760px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.rules{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="delais"><div class="wrap">
+<h2>Délais incompressibles : calculez votre rétroplanning</h2>
+<p class="lead">Votre note doit passer au Comité de Direction ? Choisissez la date de la séance : voici, à rebours, les dates limites à respecter.</p>
+<div class="panel" style="margin-top:20px">
+<div class="amount" style="flex-wrap:wrap"><label class="f" for="cd" style="margin:0">Date du Comité de Direction</label><input class="inp" id="cd" type="date" style="max-width:220px"><span id="cdDay"></span></div>
+<div class="tl" id="tl"><div class="bar"></div></div>
+<div class="steps" id="steps"></div>
+<p style="font-size:13px;color:var(--mute);margin:14px 0 0">Calcul en jours ouvrables du lundi au vendredi ; les jours fériés et congés ne sont pas déduits, prévoyez une marge.</p>
+</div>
+<div class="rules">
+<div><h3>10 jours ouvrables</h3><p>pour toute demande qui demande une analyse par un acheteur : relecture de fiche ou de CSC, rapport d'attribution, avenant, question juridique en cours d'exécution. Délai prolongeable en cas de sous-effectif, de surcharge ou de dossier complexe.</p></div>
+<div><h3>2 jours ouvrables</h3><p>minimum laissés au service achat pour intégrer les compléments ou corrections qu'il vous a demandés. Répondez vite.</p></div>
+<div><h3>Urgences</h3><p>traitées en priorité seulement si elles sont motivées et ne viennent pas d'un manque d'anticipation, d'un envoi tardif ou d'un rétroplanning non tenu.</p></div>
+</div>
+</div></section>
+
+<style>
+.mailgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,4vw,48px);margin-top:24px}
+.mail{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 1px 0 var(--line)}
+.mail .row{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:15px}
+.mail .row span{color:var(--mute)}
+.mail .row b{overflow-wrap:anywhere}
+.mail .body{padding:16px;color:var(--mute);font-size:15px}
+.f2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.golden{margin:18px 0 0;padding:0;list-style:none}
+.golden li{display:flex;gap:12px;margin:12px 0}
+.golden svg{flex:none;margin-top:2px}
+@media(max-width:760px){.mailgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="mails"><div class="wrap">
+<h2>Écrire au service achat : trois règles, zéro exception</h2>
+<div class="mailgrid">
+<div>
+<ul class="golden">
+<li><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="5" width="22" height="16" rx="3" fill="none" stroke="var(--pet)" stroke-width="2.4"/><path d="M3 7l10 7 10-7" fill="none" stroke="var(--pet)" stroke-width="2.4"/></svg><span>Toute correspondance passe par l'adresse générique <b>achat@spge.be</b>, jamais par une boîte personnelle seule.</span></li>
+<li><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="9" cy="10" r="4" fill="none" stroke="var(--pet)" stroke-width="2.4"/><circle cx="18" cy="10" r="4" fill="none" stroke="var(--pet)" stroke-width="2.4"/><path d="M2 22c1-4 4-6 7-6s6 2 7 6M14 17c1-1 2.5-1 4-1 3 0 6 2 6 6" fill="none" stroke="var(--pet)" stroke-width="2.4"/></svg><span>Vous écrivez directement à un acheteur ? Mettez <b>achat@spge.be</b> en copie.</span></li>
+<li><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="3" y="4" width="20" height="18" rx="2" fill="none" stroke="var(--pet)" stroke-width="2.4"/><path d="M7 10h12M7 15h7" stroke="var(--pet)" stroke-width="2.4"/></svg><span>L'objet du mail commence toujours par la référence du marché <b>MPYY.XXX</b>.</span></li>
+<li><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M4 6h18v14H4z" fill="none" stroke="var(--pet)" stroke-width="2.4"/><path d="M8 11h10M8 15h6" stroke="var(--pet)" stroke-width="2.4"/></svg><span>Bons de commande et réceptions SAP : <b>SA_SAP@spge.be</b>, avec le formulaire du SharePoint.</span></li>
+</ul>
+</div>
+<div class="panel">
+<div class="f2">
+<div><label class="f" for="mpN">Référence du marché</label><input class="inp" id="mpN" value="MP26.014" autocomplete="off"></div>
+<div><label class="f" for="mpWhy">Je veux…</label><select class="inp" id="mpWhy"></select></div>
+</div>
+<div class="mail" style="margin-top:16px">
+<div class="row"><span>À</span><b id="mTo"></b></div>
+<div class="row"><span>Cc</span><b id="mCc"></b></div>
+<div class="row"><span>Objet</span><b id="mSub"></b></div>
+<div class="body" id="mBody"></div>
+</div>
+<div style="display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap"><button class="btn" id="copySub">Copier l'objet</button><span id="copyMsg" style="font-size:14px;color:var(--mute)"></span></div>
+<p style="font-size:13px;color:var(--mute);margin:10px 0 0">MP26.014 est un exemple de référence.</p>
+</div>
+</div>
+</div></section>
+
+<style>
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
+.case{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.case h3{margin-bottom:10px}
+.case ul{margin:0;padding-left:20px}.case li{margin:6px 0}
+.case .k{display:inline-block;font-size:13px;font-weight:700;color:#fff;background:var(--c);border-radius:4px;padding:2px 8px;margin-bottom:10px}
+@media(max-width:760px){.cases{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="cas"><div class="wrap">
+<h2>Cas particuliers et exceptions</h2>
+<div class="cases">
+<div class="case" style="--c:var(--p1)"><span class="k">SPGE pilote</span><h3>Marché conjoint ou centrale d'achats piloté par la SPGE</h3><ul><li>Même parcours que pour un marché classique.</li><li>Marché conjoint : chaque étape est approuvée par tous les pouvoirs adjudicateurs.</li><li>Centrale d'achats : appel à manifestation d'intérêt préalable.</li><li>Dans les deux cas : rédaction et signature de conventions.</li></ul></div>
+<div class="case" style="--c:#7d93a8"><span class="k">Un autre pilote</span><h3>Marché conjoint ou centrale piloté par un autre pouvoir adjudicateur</h3><ul><li>À inscrire dans l'annexe du programme d'achats annuel.</li><li>Numéro de marché interne SPGE et dossier SharePoint dédié (CSC, offre, attribution, convention…).</li><li>Le CSC est l'affaire du pilote : le service achat ne le relit pas, mais relit et donne un avis sur la convention.</li><li>Marché conjoint : l'organe SPGE approuve publication, attribution et modifications. Centrale : il approuve la manifestation d'intérêt et la convention d'adhésion.</li><li>Exécution : bon de commande ou contrat-cadre SAP ; suivi des consommations par le demandeur. Tout incident avec l'adjudicataire passe par le service achat, qui contacte le pilote.</li></ul></div>
+<div class="case" style="--c:var(--navy)"><span class="k">Stratégique</span><h3>Marché stratégique</h3><ul><li>Identifié par le Conseil d'Administration lors de l'approbation du programme d'achats (le CA peut ajouter ou retirer des marchés de la liste).</li><li>Le CA décide de l'engagement, de l'attribution, de l'abandon ou de la résiliation.</li><li>Une fois engagé, le Comité de Direction suit l'exécution et approuve les avenants.</li></ul></div>
+<div class="case" style="--c:var(--warn)"><span class="k">Exception</span><h3>Avenants au-delà de 50 %</h3><ul><li>Le cumul des avenants d'un même marché ne peut dépasser 50 % du montant de l'offre initiale.</li><li>Si un dépassement est dûment justifié : note d'approbation au Comité de Direction, avec justifications et annexes utiles.</li><li>Pas d'offre, ou offres inacceptables ou inappropriées : note motivée de non-attribution soumise à l'organe décisionnel.</li></ul></div>
+</div>
+</div></section>
+
+<style>
+.quiz{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:clamp(20px,4vw,48px);margin-top:24px;align-items:start}
+.q h3{font-size:clamp(20px,2.4vw,26px);margin-bottom:16px}
+.opt{display:block;width:100%;text-align:left;min-height:48px;padding:12px 16px;margin:0 0 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--pet)}
+.opt.ok{border-color:#2e8b57;background:color-mix(in srgb,#2e8b57 14%,var(--bg))}
+.opt.ko{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 12%,var(--bg))}
+.expl{padding:12px 16px;border-radius:10px;background:var(--soft);margin-top:6px}
+.score{background:var(--navy);color:#fff;border-radius:12px;padding:20px}
+.score b{display:block;font:800 52px/1 Archivo,sans-serif;font-stretch:112%}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.dots i{width:18px;height:18px;border-radius:50%;background:#2a4868}
+.dots i.ok{background:#6cc3e0}.dots i.ko{background:#ff7b6e}.dots i.cur{outline:2px solid #fff;outline-offset:2px}
+@media(max-width:760px){.quiz{grid-template-columns:minmax(0,1fr)}.score{order:-1}}
+</style>
+<section class="band" id="quiz"><div class="wrap">
+<h2>Testez-vous en 2 minutes</h2>
+<div class="quiz">
+<div class="q" id="q"></div>
+<aside class="score"><span>Score</span><b id="sc">0 / 8</b><div class="dots" id="dots"></div><button class="btn" id="restart" style="background:#fff;color:var(--navy)">Recommencer</button></aside>
+</div>
+</div></section>
+
+<style>
+.lex{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:24px}
+.def{border-bottom:1px solid var(--line);padding:12px 0}
+.def h3{font-size:17px;margin-bottom:4px;color:var(--pet)}.def p{margin:0;font-size:15px}
+.tool{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.tool i{width:44px;height:44px;border-radius:10px;background:var(--pet);color:#fff;display:grid;place-items:center;font:700 13px Inter,sans-serif;font-style:normal}
+.tool p{margin:0;font-size:15px}
+footer{background:var(--navy);color:#c9d8e8;font-size:14px}
+@media(max-width:760px){.lex{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="lexique"><div class="wrap">
+<h2>Lexique et outils</h2>
+<div class="lex">
+<div>
+<label class="f" for="lq">Chercher un terme</label>
+<input class="inp" id="lq" type="search" placeholder="ex. avenant, RFI, standstill">
+<div id="defs"></div>
+</div>
+<div><h3 style="margin:8px 0 6px">Les outils de la procédure</h3><div id="tools"></div></div>
+</div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+<p style="margin:0">Source : Procédure achat SPGE, version 2.0 du 11/08/2026. Seul le document officiel fait foi ; il peut évoluer après validation du Comité de Direction. Une question : achat@spge.be</p>
+</div></footer>
+
+<script>
+{
+const P={1:{n:'Élaboration',c:'var(--p1)'},2:{n:'Attribution',c:'var(--p2)'},3:{n:'Exécution',c:'var(--p3)'}};
+const S=[
+{p:1,t:'Programmer',sd:['Avec votre directeur, inscrivez vos besoins de l\'année N dans le programme d\'achats, lors des bilatérales de fin d\'année N-1.','Donnez une date estimée du besoin fiable : c\'est elle qui fixe le rétroplanning.','En mai, ajustez, reportez ou ajoutez des marchés lors de l\'actualisation.'],sa:['Organise les bilatérales et établit un rétroplanning par marché (dates de kick-off et de publication).','Présente le programme au Conseil de Management, le fait valider par le CoDir et approuver par le CA, qui désigne les marchés stratégiques.','Suit le taux de réalisation et présente le bilan en fin d\'année.'],tools:['Cadastre des marchés'],docs:['Programme d\'achats de l\'année'],warn:'Vous êtes responsable de l\'exhaustivité de vos marchés au programme. Chaque mois, le service achat envoie aux directeurs la liste des marchés qui arrivent à échéance : anticipez leur relance.'},
+{p:1,t:'Demande de mise en marché',sd:['Introduisez la demande via la tuile « Mise en marché » de l\'intranet.','Besoin hors programme : obtenez d\'abord l\'accord de principe de votre directeur et du membre du CoDir dont vous dépendez.','Marché récurrent à relancer : validez le besoin avec le service achat avant la demande.'],sa:['Attribue le numéro de marché MPYY.XXX et l\'ajoute au cadastre.','Crée le dossier SharePoint du marché.','Dépose la fiche de marché pré-complétée dans « Documents préparatoires ».'],tools:['Intranet','Cadastre des marchés'],docs:['Formulaire de demande'],warn:'Aucune démarche avant l\'accord de principe si le besoin n\'est pas au programme. Tous les intervenants déposent leurs documents dans le dossier SharePoint, de manière exhaustive.'},
+{p:1,t:'Kick-off',sd:['Demandez au service achat d\'organiser la réunion de lancement avec un acheteur.','Venez avec une idée claire du besoin, du budget et du planning souhaité.'],sa:['Discute avec vous des caractéristiques du marché, de la procédure de passation et du planning.','Aborde l\'opportunité d\'un RFI, les critères de sélection et d\'attribution, les clauses spécifiques.'],tools:['Teams','Outlook'],docs:['Fiche de marché'],warn:'Obligatoire au-delà de 30.000 € HTVA. En dessous, facultatif mais recommandé si le marché est complexe ou si le besoin est encore flou.'},
+{p:1,t:'Fiche de marché',sd:['Complétez la fiche avec votre directeur : objet, estimation, critères, clauses techniques.','Menez le RFI et la prospection si utile, puis rédigez les clauses techniques (en annexe si c\'est plus lisible).','Vérifiez que les choix administratifs collent aux spécificités techniques.'],sa:['Conseille sur la procédure, la stratégie et les clauses administratives.','Ajuste la fiche avec vous jusqu\'à accord.'],tools:['Word','SharePoint'],docs:['Fiche de marché','Annexe technique éventuelle'],warn:'La fiche est finalisée seulement quand demandeur, directeur et acheteur sont d\'accord. Avant cela, pas de cahier des charges. Vous répondez du contenu technique.'},
+{p:1,t:'CSC et note de passation',sd:['Relisez l\'ensemble des documents avec votre directeur.','Validez-les formellement.'],sa:['Encode le marché dans 3P et génère le cahier spécial des charges et la note d\'approbation de passation, qu\'il adapte si besoin.','Envoie les documents finalisés à achat@spge.be pour approbation.','Suit l\'approbation par l\'organe compétent, selon les délégations.'],tools:['3P','SharePoint','Outlook'],docs:['Cahier spécial des charges','Note de passation'],warn:'Une relecture de CSC par un acheteur demande 10 jours ouvrables. Pour un passage au CoDir, utilisez le calculateur de délais plus bas.'},
+{p:1,t:'Publication',sd:['Une fois la note approuvée, autorisez explicitement et par écrit la publication via achat@spge.be.','Procédure qui le permet : choisissez les opérateurs économiques à inviter et la date de remise des offres.'],sa:['Publie le marché sur e-Procurement ou envoie les invitations à remettre offre.','Assure ensuite le suivi de la procédure.'],tools:['3P (e-Procurement)','SharePoint'],docs:['Avis de marché ou mail d\'invitation'],warn:'Rien n\'est publié sans votre autorisation écrite, et l\'autorisation n\'est possible qu\'après approbation.'},
+{p:1,t:'Questions et avis rectificatifs',sd:['Répondez vite aux questions techniques, sans obliger à reporter la date limite de remise.','Rédigez les éventuels avis rectificatifs avec le canevas, et la note d\'approbation s\'ils sont substantiels.','Décidez s\'il faut prolonger le délai de remise quand la loi ne l\'impose pas.'],sa:['Vous transmet les questions reçues sur le forum ou par mail.','Rédige les réponses administratives et juridiques.','Publie toutes les réponses et les avis rectificatifs, pour l\'égalité de traitement.'],tools:['e-Procurement','Outlook','Word'],docs:['Réponses','Avis rectificatif'],warn:'Un avis rectificatif substantiel doit être approuvé par l\'organe compétent avant publication.'},
+{p:2,t:'Ouverture et analyse des offres',sd:['Analysez les offres sous l\'angle technique avec votre directeur : conformité et critères qualitatifs techniques.','Passez par le service achat pour toute question aux soumissionnaires.','Menez les éventuelles négociations (et BAFO) avec le service achat.'],sa:['Ouvre les offres sur e-Procurement (ou les reçoit par mail pour les petits montants).','Vérifie l\'absence de motifs d\'exclusion via Telemarc et fait l\'analyse administrative.','Écrit aux soumissionnaires (justification de prix, pièces manquantes) avec vous en copie et archive les échanges.'],tools:['3P (e-Procurement)','Telemarc','Word','SharePoint'],docs:['Rapport d\'analyse des offres','PV de négociation'],warn:'Ne contactez jamais directement un soumissionnaire : toute demande passe par le service achat et est conservée dans SharePoint.'},
+{p:2,t:'Rapport d\'attribution',sd:['Proposez l\'attribution avec l\'acheteur ; votre directeur la valide.','Relisez la note et le rapport avec votre directeur, qui signe électroniquement le rapport.','Procédure en deux phases : rapport d\'analyse des candidatures d\'abord.'],sa:['Encode la proposition dans 3P, génère la note d\'attribution et le rapport d\'analyse des offres.','Envoie le tout à achat@spge.be et suit l\'approbation de l\'organe décisionnel.'],tools:['3P','SharePoint','Outlook'],docs:['Rapport d\'analyse des offres (RAO)','Note d\'attribution'],warn:'Aucune offre, ou offres inacceptables : une note motivée de non-attribution est soumise à l\'organe décisionnel.'},
+{p:2,t:'Notification',sd:['Vous êtes informé de l\'envoi des courriers.','Préparez le démarrage : le marché peut commencer le premier jour ouvrable après la notification, sauf autre date prévue.'],sa:['Suit la signature des courriers, envoie les courriers d\'information et de notification.','Respecte le délai de standstill si nécessaire.','Publie l\'avis d\'attribution sur e-Procurement.'],tools:['Word','SharePoint','e-Procurement'],docs:['Courriers d\'information et de notification','Avis d\'attribution'],warn:'Pas de démarrage ni de commande avant la notification.'},
+{p:3,t:'Bon de commande SAP',sd:['Demandez la création du bon de commande à SA_SAP@spge.be, avec le formulaire du SharePoint.','Signalez au service achat tout cautionnement prévu.'],sa:['Choisit avec vous le type de commande : contrat-cadre, commande-cadre ou commande unique.','Crée et envoie le bon de commande dans SAP.','Suit la constitution du cautionnement.'],tools:['SAP','Outlook (SA_SAP@spge.be)'],docs:['Formulaire SAP','Bon de commande'],warn:'L\'adresse SAP n\'est pas achat@spge.be : utilisez SA_SAP@spge.be.'},
+{p:3,t:'Suivi et réceptions',sd:['Le fonctionnaire dirigeant suit l\'exécution, les consommations, le budget et la date de fin.','Il prononce les réceptions provisoires et définitives et les enregistre dans SAP.','Il signale toute saisie ou libération (partielle ou totale) de cautionnement.'],sa:['Reste en support tout au long de l\'exécution.','Peut faire les réceptions SAP sur base de timesheets ou bordereaux (via SA_SAP@spge.be).','Libère les cautionnements via e-Dépôt.'],tools:['SAP','Cadastre','e-Dépôt'],docs:['Monitoring mensuel'],warn:'Une réception mal enregistrée dans SAP bloque le paiement des factures.'},
+{p:3,t:'Avenants',sd:['Obtenez l\'accord de principe de votre directeur et du membre du CoDir dont vous dépendez.','Rédigez, motivez et justifiez l\'avenant avec un acheteur.','Relisez la note d\'avenant avec votre directeur.'],sa:['Encode l\'avenant dans 3P et génère la note d\'avenant.','L\'envoie à achat@spge.be et suit approbation et signatures.','Envoie les courriers à l\'adjudicataire.'],tools:['3P','SharePoint','Outlook'],docs:['Avenant','Note d\'avenant'],warn:'Le cumul des avenants ne peut dépasser 50 % de l\'offre initiale, sauf note justifiée approuvée par le CoDir.'},
+{p:3,t:'Manquements et résiliation',sd:['Rédigez les PV de manquement avec votre hiérarchie, sur le canevas, et soumettez-les au service achat avant tout envoi.','Demandez au service achat l\'application d\'amendes ou de pénalités.','Prévenez-le de toute résiliation envisagée.'],sa:['Valide les PV, en assure la transmission et le suivi.','Garantit la légalité de toute retenue sur cautionnement.','Pilote la résiliation avec le service juridique et rédige la note au CoDir.'],tools:['Word','SharePoint'],docs:['PV de manquement','Note de résiliation'],warn:'Aucun PV ne part sans validation du service achat.'}
+];
+const ic={sd:'<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="9" r="5" fill="var(--pet)"/><path d="M3 24c1-6 5-9 10-9s9 3 10 9z" fill="var(--pet)"/></svg>',sa:'<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M5 10h16l-2 13H7z" fill="var(--navy)"/><path d="M9 10V7a4 4 0 018 0v3" fill="none" stroke="var(--aqua)" stroke-width="2.4"/></svg>'};
+let cur=0;
+const pipe=document.getElementById('pipe'),det=document.getElementById('detail');
+pipe.innerHTML=[1,2,3].map(p=>`<div class="phase" style="--c:${P[p].c}"><h3><i></i>${P[p].n}</h3><div class="tube">${p===1?'<span class="drop"></span>':''}${S.map((s,i)=>s.p===p?`<button class="st" role="tab" id="st${i}" data-i="${i}" aria-selected="false"><b>${i+1}</b><span>${s.t}</span></button>`:'').join('')}</div></div>`).join('');
+function show(i,focus){cur=(i+S.length)%S.length;const s=S[cur];
+pipe.querySelectorAll('.st').forEach(b=>b.setAttribute('aria-selected',+b.dataset.i===cur));
+if(focus)document.getElementById('st'+cur).focus();
+det.style.setProperty('--c',P[s.p].c);
+det.innerHTML=`<div class="hd"><div><div class="ph">Phase ${P[s.p].n} · station ${cur+1} sur ${S.length}</div><h2>${s.t}</h2></div><div class="nav2"><button class="btn" id="prv" aria-label="Station précédente">← Précédente</button><button class="btn" id="nxt" aria-label="Station suivante">Suivante →</button></div></div>
+<div class="who"><h3>${ic.sd}Vous, service demandeur</h3><ul>${s.sd.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+<div class="who"><h3>${ic.sa}Le service achat</h3><ul>${s.sa.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+<div class="meta"><div><h4>Outils</h4>${s.tools.map(x=>`<span class="chip">${x}</span>`).join('')}</div><div><h4>Documents</h4>${s.docs.map(x=>`<span class="chip">${x}</span>`).join('')}</div><div class="warnbox"><h4>À retenir</h4>${s.warn}</div></div>`;
+document.getElementById('prv').onclick=()=>show(cur-1);document.getElementById('nxt').onclick=()=>show(cur+1);}
+pipe.addEventListener('click',e=>{const b=e.target.closest('.st');if(b)show(+b.dataset.i)});
+pipe.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();show(cur+1,true)}if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();show(cur-1,true)}});
+show(0);
+
+/* montant */
+const amt=document.getElementById('amt'),amtR=document.getElementById('amtR'),needle=document.getElementById('needle'),ver=document.getElementById('verdict');
+const fmt=n=>n.toLocaleString('fr-BE',{maximumFractionDigits:0})+' €';
+function verdict(){const v=Math.max(0,+amt.value||0),hp=document.getElementById('horsProg').checked,st=document.getElementById('strat').checked,rc=document.getElementById('recur').checked;
+needle.style.left=`calc(${Math.min(v,70000)/70000*100}% - 2px)`;
+let h,L=[];
+if(v<=3000){h='Gestion autonome au sein de votre processus';L=['La procédure achat ne s\'applique pas sous 3.000 € HTVA.','La loi sur les marchés publics reste applicable : mise en concurrence, traçabilité, pas de scission artificielle du besoin.'];}
+else{h=v>30000?'Procédure complète, kick-off obligatoire':'Procédure complète, kick-off conseillé';
+L=['Introduisez une demande de mise en marché via la tuile intranet.',v>30000?'La réunion de lancement avec un acheteur est obligatoire au-delà de 30.000 € HTVA.':'La réunion de lancement est facultative, mais recommandée si le marché est complexe ou le besoin encore flou.','Comptez 10 jours ouvrables pour chaque relecture par le service achat.'];}
+if(hp&&v>3000)L.unshift('Avant toute démarche : accord de principe de votre directeur et du membre du CoDir dont vous dépendez.');
+if(rc&&v>3000)L.push('Relance d\'un marché récurrent : validez d\'abord le besoin avec le service achat.');
+if(st&&v>3000)L.push('Marché stratégique : le Conseil d\'Administration valide chaque étape clé (engagement, attribution, abandon, résiliation).');
+ver.innerHTML=`<h3>${h}</h3><p style="margin:0 0 8px;color:var(--mute)">Montant saisi : <b style="white-space:nowrap">${fmt(v)}</b> HTVA</p><ul>${L.map(x=>`<li>${x}</li>`).join('')}</ul>`;}
+amt.oninput=()=>{amtR.value=amt.value;verdict()};amtR.oninput=()=>{amt.value=amtR.value;verdict()};
+['horsProg','strat','recur'].forEach(id=>document.getElementById(id).onchange=verdict);verdict();
+
+/* RACI */
+const R=[['Élaboration'],['1','Planifier son marché','D','OC','','SA','Cadastre des marchés'],['2','Demande de mise en marché','SD','SA','','D','Intranet, cadastre'],['3','Kick-off (réunion de lancement)','SD','','','SA','Teams, Outlook'],['4','Clauses techniques (RFI et prospection compris)','SD','D','SA','','Word, SharePoint'],['5','Choix de la procédure et stratégie','SA','SA','SD/D','','Word, SharePoint'],['6','Clauses administratives','SA','SA','SD/D','','Word, SharePoint'],['7','CSC et note de passation','SA','SA','SD/D','','3P, SharePoint'],['8','Transmission du CSC et de la note à l\'OC','SA','SA','','SD/D','Outlook'],['9','Approbation de la passation','OC','OC','','SA/SD/D','Outlook, SharePoint'],['10','Demande de publication au SA','SD','D','','','Outlook'],['11','Publication / invitation','SA','SA','','SD/D','3P (e-Proc), SharePoint'],['12','Réception des questions (forum ou mail)','SA','SA','','SD','e-Procurement, Outlook'],['13.1','Réponses aux questions techniques','SD','D','','','Outlook'],['13.2','Réponses aux questions administratives','SA','D','','','Outlook'],['13.3','Consolidation et transmission des réponses','SA','D','','SD/D','Outlook'],['14','Publication / envoi des réponses','SA','SA','','SD/D','e-Procurement, Outlook'],['15','Rédaction d\'avis rectificatifs','SD','D','SA','','Word, SharePoint'],['16','Transmission des avis rectificatifs substantiels à l\'OC','SA','SA','','SD/D','Outlook'],['17','Approbation des avis rectificatifs substantiels','OC','OC','','SA/SD/D','Outlook, SharePoint'],['18','Publication ou envoi des avis rectificatifs','SA','SA','','SD/D','e-Procurement, Outlook'],['Attribution'],['19','Ouverture des offres','SA','SA','','SD','3P (e-Proc), SharePoint'],['20','Analyse administrative des offres','SA','SA','','SD','Telemarc, Word, SharePoint'],['21','Analyse technique des offres','SD','SD','SA/D','','Word, SharePoint'],['22','Échanges avec les soumissionnaires','SA','SA','','SD','Outlook, SharePoint'],['23','Négociations éventuelles + BAFO','SD','D','SA','','SharePoint, e-Proc, Outlook'],['24','Rédaction du rapport d\'attribution','SA','SA','SD/D','','3P, SharePoint'],['25','Note d\'attribution','SA','SA','SD/D','','3P, SharePoint'],['26','Transmission de la note à l\'OC','SA','SA','','SD/D','Outlook'],['27','Approbation de l\'attribution','OC','OC','','SA/SD/D','Outlook, SharePoint'],['28','Courriers d\'information et notification','SA','SA','','SD/D','Word, SharePoint'],['Exécution'],['29','Demande de bon de commande SAP','SD','SD','','D','Word, Outlook'],['30','Création et envoi du bon de commande SAP','SA','SA','','SD/D','SAP'],['31','Suivi de l\'exécution et des dates de clôture','FD','FD','SA','D','Cadastre'],['32','Réception des services / fournitures','FD','FD','','SA/D','—'],['33','Réception dans SAP','FD','','','','SAP'],['34','Rédaction des avenants (et révisions de prix)','FD','SA','D','','3P, SharePoint'],['35','Notes d\'avenants','FD','SA','D','','3P, SharePoint'],['36','Transmission des notes à l\'OC','SA','SA','','FD/D','Outlook'],['37','Approbation des avenants','OC','OC','','SA/FD/D','Outlook, SharePoint'],['38','Courriers à l\'adjudicataire','SA','SA','','FD/D','Word, SharePoint'],['39','PV de manquement','FD','D','SA','','Word, SharePoint'],['40','Transmission et suivi des PV de manquement','SA','SA','','FD/D','Word, SharePoint'],['41','Demande de libération des cautionnements','FD','D','SA','','Outlook'],['42','Libération des cautionnements','SA','SA','','FD/D','e-Dépôt']];
+const RL=[['SD','Service demandeur'],['FD','Fonctionnaire dirigeant'],['D','Directeur'],['SA','Service achat'],['OC','Organe compétent']];
+let role='SD';const has=(c,r)=>c.split('/').includes(r);
+const rb=document.getElementById('roleBtns'),tb=document.getElementById('raci'),only=document.getElementById('onlyMine'),tal=document.getElementById('tally');
+rb.innerHTML=RL.map(([k,n])=>`<button class="rb" data-r="${k}" aria-pressed="${k===role}">${n} (${k})</button>`).join('');
+function raci(){const cnt=[0,0,0,0];
+tb.innerHTML=R.map(r=>{if(r.length===1)return `<tr class="ph"><td colspan="6">${r[0]}</td></tr>`;
+const m=[2,3,4,5].map(j=>has(r[j],role));m.forEach((x,j)=>x&&cnt[j]++);const any=m.some(Boolean);
+if(only.checked&&!any)return '';
+return `<tr class="${any?'':'dim'}"><td class="act"><b>${r[0]}.</b> ${r[1]}</td>${[2,3,4,5].map((j,k)=>`<td class="r${m[k]?' on':''}" data-l="${'RACI'[k]}">${r[j]||'–'}</td>`).join('')}<td class="tools" style="color:var(--mute);font-size:14px">${r[6]}</td></tr>`}).join('');
+tal.innerHTML=['exécute (R)','décide (A)','est consulté (C)','est informé (I)'].map((t,j)=>`<span><b>${cnt[j]}</b>${t}</span>`).join('');}
+rb.onclick=e=>{const b=e.target.closest('.rb');if(!b)return;role=b.dataset.r;rb.querySelectorAll('.rb').forEach(x=>x.setAttribute('aria-pressed',x===b));raci()};
+only.onchange=raci;raci();
+
+/* délais */
+const cd=document.getElementById('cd'),tl=document.getElementById('tl'),stp=document.getElementById('steps');
+const pad=n=>String(n).padStart(2,'0'),iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const fd=d=>d.toLocaleDateString('fr-BE',{weekday:'long',day:'numeric',month:'long'});
+const addWD=(d,n)=>{const x=new Date(d);let k=Math.abs(n),s=Math.sign(n);while(k>0){x.setDate(x.getDate()+s);const w=x.getDay();if(w&&w<6)k--}return x};
+const t0=new Date();t0.setHours(12,0,0,0);const def=new Date(t0);def.setDate(def.getDate()+28);while(def.getDay()!==4)def.setDate(def.getDate()+1);cd.value=iso(def);
+function delais(){if(!cd.value)return;const [y,mo,da]=cd.value.split('-').map(Number);const D=new Date(y,mo-1,da,12);
+document.getElementById('cdDay').textContent=D.toLocaleDateString('fr-BE',{weekday:'long'});
+const mon=new Date(D);do{mon.setDate(mon.getDate()-1)}while(mon.getDay()!==1);
+const buy=addWD(mon,-2),ana=addWD(buy,-10);
+const L=[{d:ana,c:'var(--p3)',t:'Envoi au service achat pour analyse',x:'Fiche, CSC, rapport ou avenant à relire : 10 jours ouvrables avant la remise finale.'},{d:buy,c:'var(--p2)',t:'Documents finalisés à l\'acheteur',x:'Au plus tard à midi, deux jours ouvrables avant l\'inscription.'},{d:mon,c:'var(--p1)',t:'Inscription à l\'ordre du jour',x:'Le lundi qui précède la séance, à midi au plus tard (ROI).'},{d:D,c:'var(--navy)',t:'Comité de Direction',x:'Présentation de la note.'}];
+const a=ana.getTime(),z=D.getTime();
+tl.innerHTML='<div class="bar"></div>'+L.map(s=>`<span class="mk" style="--c:${s.c};left:calc(6px + (100% - 12px) * ${((s.d.getTime()-a)/(z-a)).toFixed(4)})"></span>`).join('');
+const late=ana<t0;
+stp.innerHTML=L.map((s,i)=>`<div class="stp" style="--c:${s.c}"><small>${s.t}</small><div class="d">${fd(s.d)}</div><p>${s.x}</p>${i===0&&late?'<p style="color:var(--warn);font-weight:600;margin-top:6px">Cette date est déjà passée : parlez-en tout de suite à votre acheteur.</p>':''}</div>`).join('');}
+cd.oninput=delais;delais();
+
+/* mails */
+const W=[['analyse','Demander une relecture (fiche, CSC, rapport)','achat@spge.be','Votre acheteur','Relecture de la fiche de marché','Bonjour, vous trouverez dans le dossier SharePoint la fiche de marché finalisée avec mon directeur. Merci pour votre relecture (délai standard : 10 jours ouvrables).'],['pub','Autoriser la publication','achat@spge.be','Votre directeur','Autorisation de publication','Bonjour, la note de passation et le CSC ayant été approuvés, j\'autorise la publication du marché. Date de remise des offres souhaitée : …'],['tech','Envoyer mes réponses techniques','achat@spge.be','Votre acheteur','Réponses aux questions techniques','Bonjour, voici les réponses techniques aux questions reçues sur le forum, pour publication.'],['sap','Demander un bon de commande SAP','SA_SAP@spge.be','—','Demande de bon de commande SAP','Bonjour, vous trouverez en pièce jointe le formulaire de demande de bon de commande (disponible sur le SharePoint).'],['caut','Signaler un cautionnement ou sa libération','achat@spge.be','Votre acheteur','Cautionnement','Bonjour, je vous informe que le marché prévoit un cautionnement / que la réception permet sa libération partielle ou totale.'],['ave','Lancer un avenant','achat@spge.be','Votre acheteur','Demande d\'avenant','Bonjour, avec l\'accord de principe de mon directeur et du membre du CoDir, je souhaite préparer un avenant. Motivation : …']];
+const sel=document.getElementById('mpWhy'),mpN=document.getElementById('mpN');
+sel.innerHTML=W.map(w=>`<option value="${w[0]}">${w[1]}</option>`).join('');
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let subj='';
+function mail(){const w=W.find(x=>x[0]===sel.value);const ref=mpN.value.trim().toUpperCase()||'MPYY.XXX';const ok=/^MP\d{2}\.\d{3}$/.test(ref);
+subj=`${ref} – ${w[4]}`;
+document.getElementById('mTo').textContent=w[2];document.getElementById('mCc').textContent=w[3];
+document.getElementById('mSub').innerHTML=esc(subj)+(ok?'':' <span style="color:var(--warn);font-weight:600;font-size:13px">format attendu : MPYY.XXX</span>');
+document.getElementById('mBody').textContent=w[5];document.getElementById('copyMsg').textContent='';}
+sel.onchange=mail;mpN.oninput=mail;mail();
+document.getElementById('copySub').onclick=async()=>{const m=document.getElementById('copyMsg');try{await navigator.clipboard.writeText(subj);m.textContent='Objet copié.'}catch(e){m.textContent='Copie impossible ici : sélectionnez l\'objet à la main.'}};
+
+/* quiz */
+const Q=[['Votre marché est estimé à 45.000 € HTVA. La réunion de lancement est…',['Facultative','Obligatoire','Inutile si la fiche est complète'],1,'Au-delà de 30.000 € HTVA, le kick-off avec un acheteur est obligatoire.'],
+['Vous achetez pour 2.000 € HTVA. Que faites-vous ?',['Je passe par la procédure achat complète','Je gère en autonomie, dans le respect de la loi sur les marchés publics','Je commande librement, aucune règle ne s\'applique'],1,'Sous 3.000 € HTVA, l\'achat est géré au sein du processus, mais la loi reste applicable.'],
+['Que doit contenir l\'objet de chaque mail relatif à un marché ?',['Le nom de l\'acheteur','Le montant du marché','La référence MPYY.XXX'],2,'La référence du marché (MPYY.XXX) est obligatoire dans l\'objet.'],
+['À quelle adresse demander un bon de commande SAP ?',['achat@spge.be','SA_SAP@spge.be','L\'adresse de l\'acheteur'],1,'Les demandes SAP passent par SA_SAP@spge.be, avec le formulaire du SharePoint.'],
+['Quel délai standard prévoir pour la relecture d\'un CSC par le service achat ?',['2 jours ouvrables','5 jours ouvrables','10 jours ouvrables'],2,'10 jours ouvrables pour un dossier complet ; 2 jours minimum pour intégrer des corrections demandées.'],
+['Qui répond aux questions techniques posées sur le forum ?',['Le service demandeur','Le service achat','L\'organe compétent'],0,'Les réponses techniques relèvent du demandeur ; l\'acheteur rédige les réponses administratives et juridiques, et le service achat publie le tout.'],
+['La note de passation est approuvée. Qui déclenche la publication ?',['Le service achat, automatiquement','Le service demandeur, par une autorisation écrite via achat@spge.be','L\'organe compétent'],1,'Le demandeur autorise explicitement et par écrit la publication.'],
+['Jusqu\'où peut aller le cumul des avenants sans note spécifique au CoDir ?',['25 % de l\'offre initiale','50 % de l\'offre initiale','100 % de l\'offre initiale'],1,'Au-delà de 50 %, une note justifiée doit être approuvée par le Comité de Direction.']];
+let qi=0,res=[];const qe=document.getElementById('q'),dots=document.getElementById('dots'),sc=document.getElementById('sc');
+function quiz(){const ok=res.filter(Boolean).length;sc.textContent=`${ok} / ${Q.length}`;
+dots.innerHTML=Q.map((_,i)=>`<i class="${res[i]===true?'ok':res[i]===false?'ko':''}${i===qi&&qi<Q.length?' cur':''}"></i>`).join('');
+if(qi>=Q.length){qe.innerHTML=`<h3>${ok===Q.length?'Sans faute : vous êtes prêt à acheter.':ok>=6?'Très bien, quelques points à revoir.':'Relisez le parcours et retentez votre chance.'}</h3><p class="lead">Vous avez ${ok} bonne${ok>1?'s':''} réponse${ok>1?'s':''} sur ${Q.length}.</p>`;return}
+const q=Q[qi];qe.innerHTML=`<p style="color:var(--mute);margin:0 0 6px">Question ${qi+1} sur ${Q.length}</p><h3>${q[0]}</h3>${q[1].map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}<div id="ex"></div>`;}
+qe.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const q=Q[qi],i=+b.dataset.i,good=i===q[2];res[qi]=good;
+qe.querySelectorAll('.opt').forEach(o=>{o.disabled=true;if(+o.dataset.i===q[2])o.classList.add('ok')});if(!good)b.classList.add('ko');
+document.getElementById('ex').innerHTML=`<div class="expl"><b>${good?'Exact.':'Pas tout à fait.'}</b> ${q[3]}</div><button class="btn" id="qn" style="margin-top:12px">${qi<Q.length-1?'Question suivante':'Voir mon score'}</button>`;
+const ok=res.filter(Boolean).length;sc.textContent=`${ok} / ${Q.length}`;
+document.getElementById('qn').onclick=()=>{qi++;quiz()};});
+document.getElementById('restart').onclick=()=>{qi=0;res=[];quiz()};quiz();
+
+/* lexique */
+const G=[['Fiche de marché','Document de cadrage complété ensemble par le demandeur et le service achat : critères de sélection et d\'attribution, estimation, procédure, clauses techniques. La rédaction du CSC ne commence qu\'une fois la fiche stabilisée.'],['Cahier spécial des charges (CSC)','Document contractuel qui fixe les conditions administratives, juridiques, techniques et financières auxquelles les soumissionnaires répondent. Base officielle de la mise en concurrence et du contrat.'],['Critères techniques','Exigences minimales (ou « nice to have ») du CSC. Ne pas respecter une exigence minimale rend l\'offre irrégulière ; faire mieux peut rapporter des points via un critère d\'attribution.'],['RFI','Consultation préalable des entreprises pour comprendre les solutions existantes, les prix, délais et contraintes du secteur, sans fausser la concurrence ni discriminer.'],['Forum e-Procurement','Espace de la plateforme où les entreprises posent leurs questions et où les réponses sont publiées pour tous en même temps.'],['Note de passation','Décision de l\'organe compétent qui autorise la publication ou l\'envoi des invitations à remettre offre.'],['Note d\'attribution','Décision de l\'organe compétent qui approuve le choix de l\'adjudicataire.'],['Note d\'avenant','Décision de l\'organe compétent qui approuve la modification d\'un marché en cours d\'exécution.'],['Modification substantielle','Changement qui rend le marché sensiblement différent : il aurait attiré d\'autres candidats ou une autre offre, avantage l\'adjudicataire de façon imprévue, élargit nettement le champ ou remplace l\'adjudicataire hors des cas autorisés.'],['PV de manquement','Constat officiel qu\'un adjudicataire ne respecte pas ses obligations ; préalable aux pénalités, mesures d\'office ou résiliation.'],['Standstill','Période d\'attente obligatoire, après l\'envoi des courriers d\'information, avant de pouvoir conclure le marché, le cas échéant.'],['BAFO','« Best and final offer » : offre finale demandée aux soumissionnaires après une négociation.'],['Organe compétent (OC)','Instance qui approuve selon le manuel de délégations : par exemple le Comité de Direction ou, pour les marchés stratégiques, le Conseil d\'Administration.'],['Fonctionnaire dirigeant (FD)','Personne désignée dans les documents du marché pour en suivre l\'exécution, les consommations, le budget et les réceptions.']];
+const T=[['TI','Tuile « Mise en marché »','Sur l\'intranet : génère le formulaire de demande de mise en marché.'],['CA','Cadastre des marchés','Registre SharePoint des marchés, tenu à jour par le service achat.'],['SP','Dossier SharePoint','Tous les documents, mails et décisions du marché, alimentés par le demandeur et le service achat.'],['3P','3P','Logiciel de suivi des marchés du service achat : génère CSC et notes.'],['eP','e-Procurement','Plateforme officielle : publications, forum, dépôt et ouverture des offres.'],['SAP','SAP','Bons de commande, réceptions et facturation pendant l\'exécution.'],['TM','Telemarc','Vérifie qu\'une entreprise est en règle (ONSS, TVA, dettes fiscales).']];
+const lq=document.getElementById('lq'),defs=document.getElementById('defs');
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+function lex(){const q=norm(lq.value.trim());const f=G.filter(g=>!q||norm(g[0]+' '+g[1]).includes(q));
+defs.innerHTML=f.length?f.map(g=>`<div class="def"><h3>${g[0]}</h3><p>${g[1]}</p></div>`).join(''):`<p class="lead">Aucun terme ne correspond. Posez la question à achat@spge.be.</p>`;}
+lq.oninput=lex;lex();
+document.getElementById('tools').innerHTML=T.map(t=>`<div class="tool"><i>${t[0]}</i><p><b>${t[1]}</b><br>${t[2]}</p></div>`).join('');
+}
+</script>
+</body>
+</html>
