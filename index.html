@@ -40,7 +40,7 @@ nav.top a:hover{background:var(--soft)}
 @media(max-width:899px){nav.top{position:static}}
 </style>
 <nav class="top" aria-label="Sections"><div class="wrap">
-<a href="#parcours">Le parcours</a><a href="#concerne">Suis-je concerné ?</a><a href="#roles">Qui fait quoi</a><a href="#delais">Délais</a><a href="#mails">Mails</a><a href="#cas">Cas particuliers</a><a href="#quiz">Quiz</a><a href="#lexique">Lexique et outils</a>
+<a href="#parcours">Le parcours</a><a href="#concerne">Suis-je concerné ?</a><a href="#roles">Qui fait quoi</a><a href="#delais">Délais</a><a href="#mails">Mails</a><a href="#cas">Cas particuliers</a><a href="#quiz">Quiz</a><a href="#lexique">Lexique et outils</a><a href="#question">Une question ?</a>
 </div></nav>
 
 <style>
@@ -328,12 +328,50 @@ footer{background:var(--navy);color:#c9d8e8;font-size:14px}
 </div>
 </div></section>
 
+<style>
+.askgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,4vw,48px);margin-top:24px;align-items:start}
+.form{display:grid;gap:14px}
+.form .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+textarea.inp{min-height:140px;resize:vertical;padding:12px}
+.msg{font-size:15px;min-height:1.5em;margin:0}
+.msg.ok{color:#2e8b57;font-weight:600}.msg.err{color:var(--warn);font-weight:600}
+.note{font-size:13px;color:var(--mute);margin:0}
+@media(max-width:760px){.askgrid,.form .two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="question"><div class="wrap">
+<h2>Une question sur la procédure ?</h2>
+<div class="askgrid">
+<div>
+<p class="lead" style="margin-top:0">Posez-la ici : elle arrive directement au service achat. Pour une question sur un marché précis, indiquez sa référence.</p>
+<p class="lead">Pour une demande urgente ou un document à transmettre, écrivez plutôt à achat@spge.be.</p>
+</div>
+<form class="panel form" id="askForm" novalidate>
+<div class="two">
+<div><label class="f" for="qNom">Nom et prénom *</label><input class="inp" id="qNom" maxlength="120" autocomplete="name" required></div>
+<div><label class="f" for="qMail">E-mail professionnel</label><input class="inp" id="qMail" type="email" maxlength="200" autocomplete="email"></div>
+</div>
+<div><label class="f" for="qRef">Référence du marché (facultatif)</label><input class="inp" id="qRef" maxlength="20" placeholder="MP26.014" autocomplete="off"></div>
+<div><label class="f" for="qMsg">Votre question *</label><textarea class="inp" id="qMsg" maxlength="4000" required></textarea></div>
+<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="btn" type="submit" id="qSend" style="background:var(--pet);border-color:var(--pet);color:#fff">Envoyer la question</button><p class="msg" id="qOut" role="status"></p></div>
+<p class="note">Votre nom, votre e-mail et votre question sont enregistrés pour que le service achat puisse vous répondre. Ils ne sont pas visibles sur cette page.</p>
+</form>
+</div>
+</div></section>
+
 <footer class="band"><div class="wrap">
 <p style="margin:0">Source : Procédure achat SPGE, version 2.0 du 11/08/2026. Seul le document officiel fait foi ; il peut évoluer après validation du Comité de Direction. Une question : achat@spge.be</p>
 </div></footer>
 
 <script>
 {
+/* Supabase : la clé publiable ne permet que d'ajouter des lignes (RLS), jamais de lire */
+const SB='https://fidqfmesmopsccwlejcd.supabase.co/rest/v1/',SK='sb_publishable_Yzg2wvgHrxLvKQLjZEtipQ_NPraPfbc';
+const send=(table,row)=>fetch(SB+table,{method:'POST',headers:{apikey:SK,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(row)}).then(r=>{if(!r.ok)throw new Error(r.status);return true});
+let sid='';try{sid=sessionStorage.getItem('pa_sid')||''}catch(e){}
+if(!sid){sid=(crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2)+Date.now().toString(36)).replace(/-/g,'').slice(0,32);try{sessionStorage.setItem('pa_sid',sid)}catch(e){}}
+const seen=new Set();
+const track=(evenement,cible)=>{const k=evenement+'|'+(cible||'');if(seen.has(k))return;seen.add(k);send('page_events',{session_id:sid,evenement,cible:cible?String(cible).slice(0,80):null}).catch(()=>{})};
+track('visite');
 const P={1:{n:'Élaboration',c:'var(--p1)'},2:{n:'Attribution',c:'var(--p2)'},3:{n:'Exécution',c:'var(--p3)'}};
 const S=[
 {p:1,t:'Programmer',sd:['Avec votre directeur, inscrivez vos besoins de l\'année N dans le programme d\'achats, lors des bilatérales de fin d\'année N-1.','Donnez une date estimée du besoin fiable : c\'est elle qui fixe le rétroplanning.','En mai, ajustez, reportez ou ajoutez des marchés lors de l\'actualisation.'],sa:['Organise les bilatérales et établit un rétroplanning par marché (dates de kick-off et de publication).','Présente le programme au Conseil de Management, le fait valider par le CoDir et approuver par le CA, qui désigne les marchés stratégiques.','Suit le taux de réalisation et présente le bilan en fin d\'année.'],tools:['Cadastre des marchés'],docs:['Programme d\'achats de l\'année'],warn:'Vous êtes responsable de l\'exhaustivité de vos marchés au programme. Chaque mois, le service achat envoie aux directeurs la liste des marchés qui arrivent à échéance : anticipez leur relance.'},
@@ -364,7 +402,8 @@ det.innerHTML=`<div class="hd"><div><div class="ph">Phase ${P[s.p].n} · station
 <div class="who"><h3>${ic.sa}Le service achat</h3><ul>${s.sa.map(x=>`<li>${x}</li>`).join('')}</ul></div>
 <div class="meta"><div><h4>Outils</h4>${s.tools.map(x=>`<span class="chip">${x}</span>`).join('')}</div><div><h4>Documents</h4>${s.docs.map(x=>`<span class="chip">${x}</span>`).join('')}</div><div class="warnbox"><h4>À retenir</h4>${s.warn}</div></div>`;
 document.getElementById('prv').onclick=()=>show(cur-1);document.getElementById('nxt').onclick=()=>show(cur+1);}
-pipe.addEventListener('click',e=>{const b=e.target.closest('.st');if(b)show(+b.dataset.i)});
+pipe.addEventListener('click',e=>{const b=e.target.closest('.st');if(b){show(+b.dataset.i);track('etape',`${+b.dataset.i+1}. ${S[+b.dataset.i].t}`)}});
+det.addEventListener('click',e=>{if(e.target.closest('#prv,#nxt'))track('etape',`${cur+1}. ${S[cur].t}`)});
 pipe.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();show(cur+1,true)}if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();show(cur-1,true)}});
 show(0);
 
@@ -396,7 +435,7 @@ const m=[2,3,4,5].map(j=>has(r[j],role));m.forEach((x,j)=>x&&cnt[j]++);const any
 if(only.checked&&!any)return '';
 return `<tr class="${any?'':'dim'}"><td class="act"><b>${r[0]}.</b> ${r[1]}</td>${[2,3,4,5].map((j,k)=>`<td class="r${m[k]?' on':''}" data-l="${'RACI'[k]}">${r[j]||'–'}</td>`).join('')}<td class="tools" style="color:var(--mute);font-size:14px">${r[6]}</td></tr>`}).join('');
 tal.innerHTML=['exécute (R)','décide (A)','est consulté (C)','est informé (I)'].map((t,j)=>`<span><b>${cnt[j]}</b>${t}</span>`).join('');}
-rb.onclick=e=>{const b=e.target.closest('.rb');if(!b)return;role=b.dataset.r;rb.querySelectorAll('.rb').forEach(x=>x.setAttribute('aria-pressed',x===b));raci()};
+rb.onclick=e=>{const b=e.target.closest('.rb');if(!b)return;role=b.dataset.r;track('outil','raci:'+role);rb.querySelectorAll('.rb').forEach(x=>x.setAttribute('aria-pressed',x===b));raci()};
 only.onchange=raci;raci();
 
 /* délais */
@@ -414,7 +453,8 @@ const a=ana.getTime(),z=D.getTime();
 tl.innerHTML='<div class="bar"></div>'+L.map(s=>`<span class="mk" style="--c:${s.c};left:calc(6px + (100% - 12px) * ${((s.d.getTime()-a)/(z-a)).toFixed(4)})"></span>`).join('');
 const late=ana<t0;
 stp.innerHTML=L.map((s,i)=>`<div class="stp" style="--c:${s.c}"><small>${s.t}</small><div class="d">${fd(s.d)}</div><p>${s.x}</p>${i===0&&late?'<p style="color:var(--warn);font-weight:600;margin-top:6px">Cette date est déjà passée : parlez-en tout de suite à votre acheteur.</p>':''}</div>`).join('');}
-cd.oninput=delais;delais();
+cd.oninput=()=>{delais();track('outil','calculateur de délais')};delais();
+amt.addEventListener('change',()=>track('outil','test du montant'));
 
 /* mails */
 const W=[['analyse','Demander une relecture (fiche, CSC, rapport)','achat@spge.be','Votre acheteur','Relecture de la fiche de marché','Bonjour, vous trouverez dans le dossier SharePoint la fiche de marché finalisée avec mon directeur. Merci pour votre relecture (délai standard : 10 jours ouvrables).'],['pub','Autoriser la publication','achat@spge.be','Votre directeur','Autorisation de publication','Bonjour, la note de passation et le CSC ayant été approuvés, j\'autorise la publication du marché. Date de remise des offres souhaitée : …'],['tech','Envoyer mes réponses techniques','achat@spge.be','Votre acheteur','Réponses aux questions techniques','Bonjour, voici les réponses techniques aux questions reçues sur le forum, pour publication.'],['sap','Demander un bon de commande SAP','SA_SAP@spge.be','—','Demande de bon de commande SAP','Bonjour, vous trouverez en pièce jointe le formulaire de demande de bon de commande (disponible sur le SharePoint).'],['caut','Signaler un cautionnement ou sa libération','achat@spge.be','Votre acheteur','Cautionnement','Bonjour, je vous informe que le marché prévoit un cautionnement / que la réception permet sa libération partielle ou totale.'],['ave','Lancer un avenant','achat@spge.be','Votre acheteur','Demande d\'avenant','Bonjour, avec l\'accord de principe de mon directeur et du membre du CoDir, je souhaite préparer un avenant. Motivation : …']];
@@ -427,7 +467,7 @@ subj=`${ref} – ${w[4]}`;
 document.getElementById('mTo').textContent=w[2];document.getElementById('mCc').textContent=w[3];
 document.getElementById('mSub').innerHTML=esc(subj)+(ok?'':' <span style="color:var(--warn);font-weight:600;font-size:13px">format attendu : MPYY.XXX</span>');
 document.getElementById('mBody').textContent=w[5];document.getElementById('copyMsg').textContent='';}
-sel.onchange=mail;mpN.oninput=mail;mail();
+sel.onchange=()=>{mail();track('outil','mail:'+sel.value)};mpN.oninput=mail;mail();
 document.getElementById('copySub').onclick=async()=>{const m=document.getElementById('copyMsg');try{await navigator.clipboard.writeText(subj);m.textContent='Objet copié.'}catch(e){m.textContent='Copie impossible ici : sélectionnez l\'objet à la main.'}};
 
 /* quiz */
@@ -442,7 +482,13 @@ const Q=[['Votre marché est estimé à 45.000 € HTVA. La réunion de lancemen
 let qi=0,res=[];const qe=document.getElementById('q'),dots=document.getElementById('dots'),sc=document.getElementById('sc');
 function quiz(){const ok=res.filter(Boolean).length;sc.textContent=`${ok} / ${Q.length}`;
 dots.innerHTML=Q.map((_,i)=>`<i class="${res[i]===true?'ok':res[i]===false?'ko':''}${i===qi&&qi<Q.length?' cur':''}"></i>`).join('');
-if(qi>=Q.length){qe.innerHTML=`<h3>${ok===Q.length?'Sans faute : vous êtes prêt à acheter.':ok>=6?'Très bien, quelques points à revoir.':'Relisez le parcours et retentez votre chance.'}</h3><p class="lead">Vous avez ${ok} bonne${ok>1?'s':''} réponse${ok>1?'s':''} sur ${Q.length}.</p>`;return}
+if(qi>=Q.length){qe.innerHTML=`<h3>${ok===Q.length?'Sans faute : vous êtes prêt à acheter.':ok>=6?'Très bien, quelques points à revoir.':'Relisez le parcours et retentez votre chance.'}</h3><p class="lead">Vous avez ${ok} bonne${ok>1?'s':''} réponse${ok>1?'s':''} sur ${Q.length}.</p>
+<form class="form" id="qzForm" style="margin-top:18px;max-width:560px" novalidate><div class="two"><div><label class="f" for="qzNom">Nom et prénom</label><input class="inp" id="qzNom" maxlength="120" autocomplete="name"></div><div><label class="f" for="qzSrv">Service</label><input class="inp" id="qzSrv" maxlength="120"></div></div>
+<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="btn" type="submit" id="qzSend">Enregistrer mon score</button><p class="msg" id="qzOut" role="status"></p></div>
+<p class="note">Facultatif : le service achat suit ainsi qui a été formé. Laissez les champs vides pour enregistrer un score anonyme.</p></form>`;
+const f=document.getElementById('qzForm');f.onsubmit=ev=>{ev.preventDefault();const b=document.getElementById('qzSend'),o=document.getElementById('qzOut');b.disabled=true;o.className='msg';o.textContent='Enregistrement…';
+send('quiz_results',{nom:document.getElementById('qzNom').value.trim()||null,service:document.getElementById('qzSrv').value.trim()||null,score:ok,total:Q.length,reponses:res}).then(()=>{o.className='msg ok';o.textContent='Score enregistré, merci.'}).catch(()=>{b.disabled=false;o.className='msg err';o.textContent='Enregistrement impossible pour le moment. Réessayez plus tard.'})};
+return}
 const q=Q[qi];qe.innerHTML=`<p style="color:var(--mute);margin:0 0 6px">Question ${qi+1} sur ${Q.length}</p><h3>${q[0]}</h3>${q[1].map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}<div id="ex"></div>`;}
 qe.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const q=Q[qi],i=+b.dataset.i,good=i===q[2];res[qi]=good;
 qe.querySelectorAll('.opt').forEach(o=>{o.disabled=true;if(+o.dataset.i===q[2])o.classList.add('ok')});if(!good)b.classList.add('ko');
@@ -459,6 +505,20 @@ const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 function lex(){const q=norm(lq.value.trim());const f=G.filter(g=>!q||norm(g[0]+' '+g[1]).includes(q));
 defs.innerHTML=f.length?f.map(g=>`<div class="def"><h3>${g[0]}</h3><p>${g[1]}</p></div>`).join(''):`<p class="lead">Aucun terme ne correspond. Posez la question à achat@spge.be.</p>`;}
 lq.oninput=lex;lex();
+/* questions */
+const af=document.getElementById('askForm');
+af.onsubmit=ev=>{ev.preventDefault();const o=document.getElementById('qOut'),b=document.getElementById('qSend');
+const nom=document.getElementById('qNom').value.trim(),email=document.getElementById('qMail').value.trim(),ref=document.getElementById('qRef').value.trim().toUpperCase(),message=document.getElementById('qMsg').value.trim();
+o.className='msg err';
+if(!nom){o.textContent='Indiquez votre nom.';document.getElementById('qNom').focus();return}
+if(email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){o.textContent='Cette adresse e-mail ne semble pas valide.';document.getElementById('qMail').focus();return}
+if(message.length<3){o.textContent='Écrivez votre question.';document.getElementById('qMsg').focus();return}
+b.disabled=true;o.className='msg';o.textContent='Envoi…';
+send('questions',{nom,email:email||null,ref_marche:ref||null,message}).then(()=>{o.className='msg ok';o.textContent='Question envoyée au service achat, merci.';document.getElementById('qMsg').value='';b.disabled=false}).catch(()=>{b.disabled=false;o.className='msg err';o.textContent='Envoi impossible pour le moment. Écrivez à achat@spge.be.'})};
+
+/* sections consultées */
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){track('section',e.target.id);io.unobserve(e.target)}}),{threshold:.35});
+document.querySelectorAll('section[id]').forEach(s=>io.observe(s))}
 document.getElementById('tools').innerHTML=T.map(t=>`<div class="tool"><i>${t[0]}</i><p><b>${t[1]}</b><br>${t[2]}</p></div>`).join('');
 }
 </script>
